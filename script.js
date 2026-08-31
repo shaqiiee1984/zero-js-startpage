@@ -10,8 +10,9 @@ let apps = [
 
     // Productivity (Priority 2) - Added GeminiChat and AI Studio after KimiChat
     { id: 5, name: 'ChatGPT', url: 'https://chatgpt.com', category: 'productivity', theme: 'green', icon: '🤖' },
+    { id: 16, name: 'Claude AI', url: 'https://claude.ai/', category: 'productivity', theme: 'orange', icon: '🎭' },
     { id: 6, name: 'DeepSeek', url: 'https://chat.deepseek.com', category: 'productivity', theme: 'blue', icon: '🧠' },
-    { id: 7, name: 'KimiChat', url: 'https://www.kimi.com', category: 'productivity', theme: 'purple', icon: '💬' },
+    { id: 7, name: 'KimiChat', url: 'https://www.kimi.ai/', category: 'productivity', theme: 'purple', icon: '💬' },
     { id: 14, name: 'GeminiChat', url: 'https://gemini.google.com', category: 'productivity', theme: 'amber', icon: '✨' },
     { id: 15, name: 'AI Studio', url: 'https://aistudio.google.com', category: 'productivity', theme: 'cyan', icon: '🎨' },
     { id: 8, name: 'Vercel', url: 'https://vercel.com', category: 'productivity', theme: 'slate', icon: '▲' },
@@ -38,8 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCategories();
     renderTiles();
     updateStats();
-    setupEventListeners();
-    selectTheme('blue');
     setupEventListeners();
     selectTheme('blue');
 });
