@@ -15,6 +15,7 @@ let apps = [
     { id: 7, name: 'KimiChat', url: 'https://www.kimi.ai/', category: 'productivity', theme: 'purple', icon: '💬' },
     { id: 14, name: 'GeminiChat', url: 'https://gemini.google.com', category: 'productivity', theme: 'amber', icon: '✨' },
     { id: 15, name: 'AI Studio', url: 'https://aistudio.google.com', category: 'productivity', theme: 'cyan', icon: '🎨' },
+    { id: 17, name: 'Grok Chat', url: 'https://grok.com/', category: 'productivity', theme: 'slate', icon: '🚀' },
     { id: 8, name: 'Vercel', url: 'https://vercel.com', category: 'productivity', theme: 'slate', icon: '▲' },
     { id: 9, name: 'Hostinger', url: 'https://hostinger.com', category: 'productivity', theme: 'purple', icon: '🌐' },
 
