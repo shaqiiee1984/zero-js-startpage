@@ -567,7 +567,9 @@ const MotionBG = {
         const today = this.getTodayDate();
         const storedDate = localStorage.getItem(this.STORAGE_DATE_KEY);
         const storedBg = localStorage.getItem(this.STORAGE_BG_KEY);
-        const storedDim = localStorage.getItem(this.STORAGE_DIM_KEY) || '42';
+        const rawStoredDim = localStorage.getItem(this.STORAGE_DIM_KEY);
+        // Default to '0' if unset or previously set to the old '42' default
+        const storedDim = (rawStoredDim === null || rawStoredDim === '42') ? '0' : rawStoredDim;
         this.isPaused = localStorage.getItem(this.STORAGE_PAUSED_KEY) === 'true';
 
         this.setDimmer(parseInt(storedDim, 10));
@@ -755,7 +757,7 @@ const MotionBG = {
     },
 
     setDimmer(val) {
-        val = Math.max(15, Math.min(80, val));
+        val = Math.max(0, Math.min(80, isNaN(val) ? 0 : val));
         document.documentElement.style.setProperty('--overlay-dim', (val / 100).toFixed(2));
         if (this.elements.dimmerSlider) this.elements.dimmerSlider.value = val;
         if (this.elements.dimmerValue) this.elements.dimmerValue.textContent = `${val}%`;
