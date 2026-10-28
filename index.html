@@ -20,50 +20,78 @@
         <div id="motionbg-overlay" class="motionbg-overlay"></div>
     </div>
 
-    <div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-6 relative z-10">
+    <div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-6 relative z-10">
 
         <!-- Main Content Area -->
         <div class="space-y-6">
 
             <!-- Header -->
-            <div class="workspace-header-bar flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-3">
-                        <h1 class="text-2xl font-bold text-slate-800">My Workspace</h1>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50/90 text-indigo-700 border border-indigo-200/80 shadow-sm" id="header-bg-tag">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span id="header-bg-name" class="truncate max-w-[150px]">MotionBG</span>
-                        </span>
+            <div class="workspace-header-bar flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 flex-shrink-0">
+                        <i class="fas fa-layer-group text-lg"></i>
                     </div>
-                    <p class="text-sm text-slate-500 mt-1" id="greeting-text">Manage your productivity tools</p>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">My Workspace</h1>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50/90 text-indigo-700 border border-indigo-200/80 shadow-sm" id="header-bg-tag">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" id="header-bg-dot"></span>
+                                <span id="header-bg-name" class="truncate max-w-[150px]">MotionBG</span>
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium" id="greeting-text">Manage your productivity tools</p>
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-4">
-                    <div class="stats-bar hidden md:flex">
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Easily Reachable Background Enable/Disable Toggle Button -->
+                    <button type="button" id="header-bg-toggle" class="bg-toggle-btn" title="Toggle animated background on/off (shows clean white background when off)" aria-pressed="true">
+                        <i class="fas fa-panorama text-indigo-600 text-sm" id="header-bg-toggle-icon"></i>
+                        <span id="header-bg-toggle-label">Background</span>
+                        <span class="bg-toggle-track">
+                            <span class="bg-toggle-thumb"></span>
+                        </span>
+                    </button>
+
+                    <div class="stats-bar hidden sm:flex">
                         <div class="stat-item">
-                            <i class="fas fa-th-large text-blue-500"></i>
+                            <i class="fas fa-th-large text-indigo-500"></i>
                             <span class="stat-value" id="total-apps">19</span>
                             <span>apps</span>
                         </div>
                     </div>
 
-                    <div class="search-box w-full md:w-64">
-                        <i class="fas fa-search text-slate-400"></i>
+                    <div class="search-box flex-1 sm:flex-initial sm:w-64">
+                        <i class="fas fa-search text-slate-400 text-xs"></i>
                         <input type="text" class="search-input" id="search-input" placeholder="Search apps...">
+                        <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-400 bg-slate-100 rounded border border-slate-200">/</kbd>
                     </div>
                 </div>
             </div>
 
-            <!-- Filters -->
-            <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" id="filters-container">
-                <button class="filter-pill active" data-filter="all">All Apps</button>
-                <button class="filter-pill" data-filter="work">Work</button>
-                <button class="filter-pill" data-filter="productivity">Productivity</button>
-                <button class="filter-pill" data-filter="social">Social</button>
+            <!-- Filters & Quick Actions Bar -->
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide" id="filters-container">
+                    <button class="filter-pill active" data-filter="all">All Apps</button>
+                    <button class="filter-pill" data-filter="work">Work</button>
+                    <button class="filter-pill" data-filter="productivity">Productivity</button>
+                    <button class="filter-pill" data-filter="social">Social</button>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+                    <button onclick="openCategoryModal()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-white/80 hover:bg-white border border-slate-200/80 shadow-sm transition-all flex items-center gap-1.5">
+                        <i class="fas fa-folder-plus text-amber-500"></i>
+                        <span>Categories</span>
+                    </button>
+                    <button onclick="openModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 shadow-md shadow-indigo-500/20 transition-all flex items-center gap-1.5">
+                        <i class="fas fa-plus"></i>
+                        <span>Add App</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Tiles Grid Section -->
-            <div class="workspace-container p-6 md:p-8">
+            <div class="workspace-container p-5 md:p-7">
                 <div id="tiles-grid"
                     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
                     <!-- Tiles injected here -->
@@ -71,13 +99,13 @@
 
                 <div id="empty-state" class="empty-state hidden">
                     <i class="fas fa-ghost"></i>
-                    <p class="text-lg font-medium">No apps found</p>
-                    <p class="text-sm">Try adjusting your search or filters</p>
+                    <p class="text-lg font-semibold text-slate-700">No apps found</p>
+                    <p class="text-sm text-slate-500 mt-1">Try adjusting your search or category filter</p>
                 </div>
             </div>
 
             <!-- Weather Widget -->
-            <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200/50 bg-white/40 backdrop-blur-md p-3">
+            <div class="weather-card rounded-3xl overflow-hidden shadow-lg border border-slate-200/60 bg-white/50 backdrop-blur-md p-3 transition-all">
                 <div id="ww_5a417638267b2" v='1.3' loc='id' a='{"t":"responsive","lang":"en","sl_lpl":1,"ids":["wl1545"],"font":"Arial","sl_ics":"one_a","sl_sot":"celsius","cl_bkg":"image","cl_font":"#FFFFFF","cl_cloud":"#FFFFFF","cl_persp":"#81D4FA","cl_sun":"#FFC107","cl_moon":"#FFC107","cl_thund":"#FF5722"}'>More forecasts: <a href="https://wetterlabs.de/" id="ww_5a417638267b2_u" target="_blank">https://wetterlabs.de/</a></div>
                 <script async src="https://app3.weatherwidget.org/js/?id=ww_5a417638267b2"></script>
             </div>
@@ -85,10 +113,10 @@
         </div>
 
         <!-- Sidebar: Clock & Calendar -->
-        <div class="space-y-6 lg:sticky lg:top-6 lg:h-fit">
+        <div class="space-y-5 lg:sticky lg:top-6 lg:h-fit">
 
             <!-- Analog Clock -->
-            <div class="bg-white/60 backdrop-blur-xl rounded-3xl p-6 border border-white/60 shadow-lg">
+            <div class="sidebar-card">
                 <div class="flex justify-center mb-4">
                     <div class="analog-clock" id="analog-clock">
                         <div class="clock-face"></div>
@@ -100,49 +128,49 @@
                 </div>
 
                 <div class="text-center">
-                    <div class="text-2xl font-bold text-slate-800" id="digital-time">12:00</div>
-                    <div class="text-sm text-slate-500 mt-1" id="digital-date">Monday, Jan 1</div>
+                    <div class="text-2xl font-extrabold text-slate-800 tracking-tight" id="digital-time">12:00</div>
+                    <div class="text-xs font-medium text-slate-500 mt-1" id="digital-date">Monday, Jan 1</div>
                 </div>
             </div>
 
             <!-- Mini Calendar -->
             <div class="mini-calendar">
                 <div class="calendar-header">
-                    <span class="text-sm font-bold text-slate-700" id="cal-month-year">January 2024</span>
+                    <span class="text-xs font-bold text-slate-800 tracking-tight" id="cal-month-year">January 2024</span>
                     <div class="flex gap-1">
                         <button onclick="changeMonth(-1)"
-                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
-                            <i class="fas fa-chevron-left text-xs"></i>
+                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors">
+                            <i class="fas fa-chevron-left text-[10px]"></i>
                         </button>
                         <button onclick="resetCalendar()"
-                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-blue-600 transition-colors">
-                            <i class="fas fa-dot-circle text-xs"></i>
+                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-indigo-600 transition-colors" title="Jump to Today">
+                            <i class="fas fa-dot-circle text-[10px]"></i>
                         </button>
                         <button onclick="changeMonth(1)"
-                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
-                            <i class="fas fa-chevron-right text-xs"></i>
+                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors">
+                            <i class="fas fa-chevron-right text-[10px]"></i>
                         </button>
                     </div>
                 </div>
 
                 <div class="calendar-grid-mini" id="mini-cal-grid"></div>
 
-                <div class="mt-3 pt-3 border-t border-slate-200 flex justify-between items-center text-xs">
-                    <span class="text-slate-500">Today</span>
-                    <span class="font-semibold text-blue-600" id="cal-today-date">Jan 1</span>
+                <div class="mt-3 pt-3 border-t border-slate-200/80 flex justify-between items-center text-xs">
+                    <span class="text-slate-500 font-medium">Today</span>
+                    <span class="font-bold text-indigo-600" id="cal-today-date">Jan 1</span>
                 </div>
             </div>
 
             <!-- Quick Tips -->
-            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-4 border border-blue-100">
+            <div class="bg-gradient-to-br from-indigo-50/95 to-blue-50/95 rounded-2xl p-4 border border-indigo-100/90 shadow-sm">
                 <div class="flex items-start gap-3">
                     <div
-                        class="w-8 h-8 rounded-lg bg-blue-500 text-white flex items-center justify-center flex-shrink-0 text-xs">
+                        class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 text-xs shadow-sm">
                         <i class="fas fa-lightbulb"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-semibold text-blue-900 mb-1">Pro Tip</p>
-                        <p class="text-xs text-blue-700 leading-relaxed">Press <span class="font-mono bg-blue-100 px-1.5 py-0.5 rounded text-blue-800">/</span> to quickly search apps or drag tiles to reorder them.</p>
+                        <p class="text-xs font-bold text-indigo-950 mb-1">Pro Tip</p>
+                        <p class="text-xs text-indigo-800/80 leading-relaxed">Press <span class="font-mono bg-indigo-100 px-1.5 py-0.5 rounded text-indigo-900 font-semibold">/</span> to search apps, drag tiles to reorder, or toggle the background in the header.</p>
                     </div>
                 </div>
             </div>
@@ -153,7 +181,7 @@
     <div class="fab-container">
         <button class="fab-secondary" onclick="openCategoryModal()" title="Add Category">
             <i class="fas fa-folder-plus"></i>
-            <span class="fab-label">Add Category</span>
+            <span class="fab-label">Manage Categories</span>
         </button>
         <button class="fab-main" onclick="openModal()" title="Add New App">
             <i class="fas fa-plus"></i>
@@ -181,14 +209,14 @@
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">App
                         Name</label>
                     <input type="text" id="app-name" required
-                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
                         placeholder="e.g., Figma">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">URL</label>
                     <input type="url" id="app-url" required
-                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
                         placeholder="https://...">
                 </div>
 
@@ -197,7 +225,7 @@
                         <label
                             class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Category</label>
                         <select id="app-category"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all bg-white">
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white">
                             <option value="work">Work</option>
                             <option value="productivity">Productivity</option>
                             <option value="social">Social</option>
@@ -207,7 +235,7 @@
                         <label
                             class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Icon</label>
                         <select id="app-icon"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all bg-white">
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white">
                             <option value="🚀">🚀 Launch</option>
                             <option value="💼">💼 Work</option>
                             <option value="🎨">🎨 Design</option>
@@ -285,7 +313,7 @@
                     <button type="button" onclick="closeModal()"
                         class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-all">Cancel</button>
                     <button type="submit"
-                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold hover:from-blue-600 hover:to-indigo-700 shadow-lg shadow-blue-500/30 transition-all transform hover:scale-[1.02]">Save
+                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold hover:from-indigo-700 hover:to-blue-700 shadow-lg shadow-indigo-500/30 transition-all transform hover:scale-[1.02]">Save
                         App</button>
                 </div>
             </form>
@@ -337,7 +365,7 @@
         <!-- Collapsed Pill Badge -->
         <div class="motionbg-pill flex items-center gap-3 px-3.5 py-2 rounded-2xl cursor-pointer group"
              id="motionbg-pill-toggle" title="Click to view wallpaper details & controls">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs shadow-md shadow-indigo-500/25 group-hover:rotate-12 transition-transform">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs shadow-md shadow-indigo-500/25 group-hover:rotate-12 transition-transform" id="motionbg-pill-icon-box">
                 <i class="fas fa-play text-[11px]" id="motionbg-play-indicator"></i>
             </div>
             <div class="flex flex-col text-left">
@@ -348,6 +376,9 @@
                 <span class="text-xs font-semibold text-slate-800 truncate max-w-[130px] sm:max-w-[170px]" id="motionbg-title">Loading background...</span>
             </div>
             <div class="flex items-center gap-1 pl-1 text-slate-400">
+                <button id="motionbg-quick-enable" class="w-7 h-7 rounded-lg hover:bg-slate-100/80 flex items-center justify-center text-emerald-600 hover:text-indigo-600 transition-colors" title="Enable / Disable Background">
+                    <i class="fas fa-power-off text-xs"></i>
+                </button>
                 <button id="motionbg-quick-shuffle" class="w-7 h-7 rounded-lg hover:bg-slate-100/80 flex items-center justify-center text-slate-500 hover:text-indigo-600 transition-colors" title="Shuffle random background now">
                     <i class="fas fa-random text-xs"></i>
                 </button>
@@ -356,19 +387,24 @@
         </div>
 
         <!-- Expanded Control Panel Popover -->
-        <div id="motionbg-panel" class="hidden absolute bottom-14 left-0 w-80 sm:w-96 bg-white/95 backdrop-blur-2xl rounded-3xl p-5 border border-white/90 shadow-2xl space-y-4">
+        <div id="motionbg-panel" class="hidden absolute bottom-14 left-0 w-80 sm:w-96 bg-white/95 backdrop-blur-2xl rounded-3xl p-5 border border-slate-200/80 shadow-2xl space-y-4">
             <!-- Header -->
             <div class="flex items-start justify-between">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" id="motionbg-panel-dot"></span>
                         <h3 class="font-bold text-slate-800 text-sm">Motion Background</h3>
                     </div>
                     <p class="text-xs text-slate-500 mt-0.5">Sourced from <a href="https://motionbgs.com" target="_blank" rel="noopener" class="text-indigo-600 hover:underline font-semibold">motionbgs.com</a></p>
                 </div>
-                <button id="motionbg-panel-close" class="w-7 h-7 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center transition-colors">
-                    <i class="fas fa-times text-xs"></i>
-                </button>
+                <div class="flex items-center gap-1.5">
+                    <button id="motionbg-panel-enable" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                        Enabled
+                    </button>
+                    <button id="motionbg-panel-close" class="w-7 h-7 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center transition-colors">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Preview Card -->

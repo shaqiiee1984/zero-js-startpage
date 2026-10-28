@@ -2,10 +2,10 @@
 let categories = ['work', 'productivity', 'social'];
 
 let apps = [
-    // Work (Priority 1)
+    // Work (Priority 1) - Calendar next to Gmail
     { id: 1, name: 'Gmail', url: 'https://gmail.com', category: 'work', theme: 'red', icon: '📧' },
-    { id: 2, name: 'LinkedIn', url: 'https://linkedin.com', category: 'work', theme: 'blue', icon: '💼' },
     { id: 3, name: 'Calendar', url: 'https://calendar.google.com', category: 'work', theme: 'blue', icon: '📅' },
+    { id: 2, name: 'LinkedIn', url: 'https://linkedin.com', category: 'work', theme: 'blue', icon: '💼' },
     { id: 4, name: 'GitHub', url: 'https://github.com', category: 'work', theme: 'slate', icon: '💻' },
 
     // Productivity (Priority 2) - Added GeminiChat and AI Studio after KimiChat
@@ -33,8 +33,6 @@ let selectedTheme = 'blue';
 let draggedElement = null;
 let calDate = new Date();
 
-
-
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     initClock();
@@ -56,7 +54,7 @@ function initClock() {
         mark.className = 'clock-mark';
         mark.style.transform = `rotate(${i * 30}deg)`;
         if (i % 3 === 0) {
-            mark.style.height = '12px';
+            mark.style.height = '11px';
             mark.style.background = '#64748b';
         }
         clockFace.appendChild(mark);
@@ -65,7 +63,7 @@ function initClock() {
     const numbers = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     numbers.forEach((num, i) => {
         const angle = (i * 30 - 90) * (Math.PI / 180);
-        const radius = 70;
+        const radius = 64;
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius;
 
@@ -177,23 +175,30 @@ function resetCalendar() {
     renderCalendar();
 }
 
-
-
 // Categories Functions
 function renderCategories() {
     const container = document.getElementById('filters-container');
-    container.innerHTML = '<button class="filter-pill active" data-filter="all">All Apps</button>';
+    const allCount = apps.length;
+
+    container.innerHTML = `
+        <button class="filter-pill ${currentFilter === 'all' ? 'active' : ''}" data-filter="all" onclick="setFilter('all')">
+            <span>All Apps</span>
+            <span class="filter-count">${allCount}</span>
+        </button>
+    `;
 
     categories.forEach(cat => {
+        const count = apps.filter(a => a.category === cat).length;
         const btn = document.createElement('button');
-        btn.className = 'filter-pill';
+        btn.className = `filter-pill ${currentFilter === cat ? 'active' : ''}`;
         btn.dataset.filter = cat;
         btn.innerHTML = `
-                    ${capitalize(cat)}
-                    <span class="delete-cat" onclick="deleteCategory('${cat}', event)" title="Delete category">
-                        <i class="fas fa-times"></i>
-                    </span>
-                `;
+            <span>${capitalize(cat)}</span>
+            <span class="filter-count">${count}</span>
+            <span class="delete-cat" onclick="deleteCategory('${cat}', event)" title="Delete category">
+                <i class="fas fa-times"></i>
+            </span>
+        `;
         btn.onclick = (e) => {
             if (!e.target.closest('.delete-cat')) {
                 setFilter(cat);
@@ -216,8 +221,8 @@ function capitalize(str) {
 
 function setFilter(filter) {
     currentFilter = filter;
-    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-    document.querySelector(`[data-filter="${filter}"]`)?.classList.add('active');
+    document.querySelectorAll('#filters-container .filter-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector(`#filters-container [data-filter="${filter}"]`)?.classList.add('active');
     renderTiles();
 }
 
@@ -255,13 +260,13 @@ function deleteCategory(cat, e) {
 function renderCategoriesList() {
     const list = document.getElementById('categories-list');
     list.innerHTML = categories.map(cat => `
-                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors">
-                    <span class="font-medium text-slate-700">${capitalize(cat)}</span>
-                    <button onclick="deleteCategory('${cat}', event)" class="w-8 h-8 rounded-lg hover:bg-red-100 text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center">
-                        <i class="fas fa-trash-alt text-xs"></i>
-                    </button>
-                </div>
-            `).join('');
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors">
+            <span class="font-medium text-slate-700">${capitalize(cat)}</span>
+            <button onclick="deleteCategory('${cat}', event)" class="w-8 h-8 rounded-lg hover:bg-red-100 text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center">
+                <i class="fas fa-trash-alt text-xs"></i>
+            </button>
+        </div>
+    `).join('');
 }
 
 // Tiles Functions
@@ -295,35 +300,48 @@ function renderTiles() {
     updateStats();
 }
 
+function getDomainLabel(urlStr) {
+    try {
+        const u = new URL(urlStr);
+        return u.hostname.replace(/^www\./, '');
+    } catch (e) {
+        return 'Open app';
+    }
+}
+
 function createTile(app, index) {
     const div = document.createElement('div');
     div.className = `tile theme-${app.theme}`;
     div.draggable = true;
     div.dataset.id = app.id;
 
+    const domain = getDomainLabel(app.url);
+
     div.innerHTML = `
-                <div class="tile-actions">
-                    <button class="tile-btn edit" onclick="editApp(${app.id}, event)" title="Edit">
-                        <i class="fas fa-pencil-alt"></i>
-                    </button>
-                    <button class="tile-btn" onclick="deleteApp(${app.id}, event)" title="Delete">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                </div>
-                
-                <div class="tile-header">
-                    <div class="tile-icon">${app.icon}</div>
-                    <div>
-                        <div class="tile-title">${app.name}</div>
-                        <div class="tile-category">${app.category}</div>
-                    </div>
-                </div>
-                
-                <div class="flex items-center justify-between mt-4 pt-4 border-t border-current/10">
-                    <span class="text-xs font-medium opacity-60">Click to open</span>
-                    <i class="fas fa-external-link-alt text-xs opacity-40"></i>
-                </div>
-            `;
+        <div class="tile-actions">
+            <button class="tile-btn edit" onclick="editApp(${app.id}, event)" title="Edit">
+                <i class="fas fa-pencil-alt"></i>
+            </button>
+            <button class="tile-btn" onclick="deleteApp(${app.id}, event)" title="Delete">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+        </div>
+        
+        <div class="tile-header">
+            <div class="tile-icon">${app.icon}</div>
+            <div class="min-w-0">
+                <div class="tile-title truncate">${app.name}</div>
+                <div class="tile-category">${app.category}</div>
+            </div>
+        </div>
+        
+        <div class="tile-footer">
+            <span class="tile-domain">${domain}</span>
+            <span class="tile-open-badge">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </span>
+        </div>
+    `;
 
     div.onclick = (e) => {
         if (!e.target.closest('.tile-actions')) {
@@ -351,7 +369,7 @@ function handleDragStart(e) {
 function handleDragEnd(e) {
     this.classList.remove('dragging');
     document.querySelectorAll('.tile').forEach(t => {
-        t.classList.remove('ring-2', 'ring-blue-500', 'ring-offset-2');
+        t.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2');
     });
 }
 
@@ -363,12 +381,12 @@ function handleDragOver(e) {
 
 function handleDragEnter(e) {
     if (this !== draggedElement) {
-        this.classList.add('ring-2', 'ring-blue-500', 'ring-offset-2');
+        this.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-2');
     }
 }
 
 function handleDragLeave(e) {
-    this.classList.remove('ring-2', 'ring-blue-500', 'ring-offset-2');
+    this.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2');
 }
 
 function handleDrop(e) {
@@ -394,10 +412,10 @@ function selectTheme(theme) {
     document.querySelectorAll('.theme-btn').forEach(btn => {
         const icon = btn.querySelector('.check-icon');
         if (btn.dataset.theme === theme) {
-            btn.classList.add('ring-blue-500', 'scale-105');
+            btn.classList.add('ring-indigo-500', 'scale-105');
             icon.classList.remove('opacity-0');
         } else {
-            btn.classList.remove('ring-blue-500', 'scale-105');
+            btn.classList.remove('ring-indigo-500', 'scale-105');
             icon.classList.add('opacity-0');
         }
     });
@@ -452,6 +470,7 @@ function deleteApp(id, event) {
     event.stopPropagation();
     if (confirm('Delete this app?')) {
         apps = apps.filter(a => a.id !== id);
+        renderCategories();
         renderTiles();
     }
 }
@@ -485,6 +504,7 @@ function setupEventListeners() {
         }
 
         closeModal();
+        renderCategories();
         renderTiles();
     });
 
@@ -536,9 +556,11 @@ const MotionBG = {
     STORAGE_PAUSED_KEY: 'motionbgs_video_paused',
     STORAGE_DIM_KEY: 'motionbgs_overlay_dim',
     STORAGE_CATEGORY_KEY: 'motionbgs_pref_category',
+    STORAGE_ENABLED_KEY: 'motionbgs_enabled',
 
     current: null,
     isPaused: false,
+    isEnabled: true,
     elements: {},
 
     // Fallback wallpaper directly streamed from motionbgs.com
@@ -568,11 +590,14 @@ const MotionBG = {
         const storedDate = localStorage.getItem(this.STORAGE_DATE_KEY);
         const storedBg = localStorage.getItem(this.STORAGE_BG_KEY);
         const rawStoredDim = localStorage.getItem(this.STORAGE_DIM_KEY);
-        // Default to '0' if unset or previously set to the old '42' default
         const storedDim = (rawStoredDim === null || rawStoredDim === '42') ? '0' : rawStoredDim;
         this.isPaused = localStorage.getItem(this.STORAGE_PAUSED_KEY) === 'true';
 
+        const storedEnabled = localStorage.getItem(this.STORAGE_ENABLED_KEY);
+        this.isEnabled = storedEnabled === null ? true : storedEnabled === 'true';
+
         this.setDimmer(parseInt(storedDim, 10));
+        this.setEnabled(this.isEnabled, false);
 
         // 1. Daily Once Only logic:
         // If a background has ALREADY been chosen today, keep and apply it without rerolling!
@@ -601,12 +626,22 @@ const MotionBG = {
             overlay: document.getElementById('motionbg-overlay'),
             widget: document.getElementById('motionbg-widget'),
             pillToggle: document.getElementById('motionbg-pill-toggle'),
+            pillIconBox: document.getElementById('motionbg-pill-icon-box'),
             panel: document.getElementById('motionbg-panel'),
             panelClose: document.getElementById('motionbg-panel-close'),
+            panelDot: document.getElementById('motionbg-panel-dot'),
+            panelEnableBtn: document.getElementById('motionbg-panel-enable'),
             headerTag: document.getElementById('header-bg-name'),
+            headerTagPill: document.getElementById('header-bg-tag'),
+            headerDot: document.getElementById('header-bg-dot'),
+            headerToggleBtn: document.getElementById('header-bg-toggle'),
+            headerToggleIcon: document.getElementById('header-bg-toggle-icon'),
+            headerToggleLabel: document.getElementById('header-bg-toggle-label'),
+            badge: document.getElementById('motionbg-badge'),
             title: document.getElementById('motionbg-title'),
             category: document.getElementById('motionbg-category'),
             playIndicator: document.getElementById('motionbg-play-indicator'),
+            quickEnable: document.getElementById('motionbg-quick-enable'),
             quickShuffle: document.getElementById('motionbg-quick-shuffle'),
             previewImg: document.getElementById('motionbg-preview-img'),
             previewTitle: document.getElementById('motionbg-preview-title'),
@@ -639,6 +674,93 @@ const MotionBG = {
     },
 
     /**
+     * Toggle background enabled/disabled state.
+     * When disabled, hides motion wallpaper and shows default white background.
+     */
+    toggleEnabled() {
+        this.setEnabled(!this.isEnabled, true);
+    },
+
+    setEnabled(enabled, persist = true) {
+        this.isEnabled = Boolean(enabled);
+        if (persist) {
+            localStorage.setItem(this.STORAGE_ENABLED_KEY, String(this.isEnabled));
+        }
+
+        document.body.classList.toggle('bg-disabled', !this.isEnabled);
+
+        const { video } = this.elements;
+        if (video) {
+            if (!this.isEnabled) {
+                video.pause();
+            } else if (!this.isPaused) {
+                video.play().catch(() => {});
+            }
+        }
+
+        this.updateEnabledStateUI();
+    },
+
+    updateEnabledStateUI() {
+        const {
+            headerToggleBtn, headerToggleIcon, headerDot, headerTag,
+            quickEnable, panelEnableBtn, panelDot, badge, title, pillIconBox
+        } = this.elements;
+
+        if (headerToggleBtn) {
+            headerToggleBtn.classList.toggle('is-off', !this.isEnabled);
+            headerToggleBtn.setAttribute('aria-pressed', String(this.isEnabled));
+        }
+        if (headerToggleIcon) {
+            headerToggleIcon.className = this.isEnabled
+                ? 'fas fa-panorama text-indigo-600 text-sm'
+                : 'fas fa-border-none text-slate-400 text-sm';
+        }
+        if (headerDot) {
+            headerDot.className = this.isEnabled
+                ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse'
+                : 'w-2 h-2 rounded-full bg-slate-400';
+        }
+        if (headerTag) {
+            headerTag.textContent = this.isEnabled
+                ? (this.current ? this.current.title : 'MotionBG')
+                : 'White Background';
+        }
+        if (quickEnable) {
+            quickEnable.className = this.isEnabled
+                ? 'w-7 h-7 rounded-lg hover:bg-slate-100/80 flex items-center justify-center text-emerald-600 hover:text-indigo-600 transition-colors'
+                : 'w-7 h-7 rounded-lg hover:bg-slate-100/80 flex items-center justify-center text-slate-400 hover:text-indigo-600 transition-colors';
+            quickEnable.title = this.isEnabled ? 'Disable Background (Show White)' : 'Enable Motion Background';
+        }
+        if (panelEnableBtn) {
+            panelEnableBtn.textContent = this.isEnabled ? 'Enabled' : 'Disabled';
+            panelEnableBtn.className = this.isEnabled
+                ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors'
+                : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-colors';
+        }
+        if (panelDot) {
+            panelDot.className = this.isEnabled
+                ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse'
+                : 'w-2 h-2 rounded-full bg-slate-400';
+        }
+        if (badge) {
+            badge.textContent = this.isEnabled ? 'Daily Once' : 'Off';
+            badge.className = this.isEnabled
+                ? 'text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded-md'
+                : 'text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-slate-200/80 px-1.5 py-0.5 rounded-md';
+        }
+        if (pillIconBox) {
+            pillIconBox.className = this.isEnabled
+                ? 'w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs shadow-md shadow-indigo-500/25 group-hover:rotate-12 transition-transform'
+                : 'w-8 h-8 rounded-xl bg-slate-200 flex items-center justify-center text-slate-500 text-xs transition-transform';
+        }
+        if (title && this.current) {
+            title.textContent = this.isEnabled ? this.current.title : 'Default White Theme';
+        }
+        this.updatePlayStateUI();
+    },
+
+    /**
      * Changes or maintains the background daily once only.
      * @param {boolean} force - If true, manually overrides and picks a new random background today.
      */
@@ -647,12 +769,11 @@ const MotionBG = {
         const storedDate = localStorage.getItem(this.STORAGE_DATE_KEY);
         const storedBg = localStorage.getItem(this.STORAGE_BG_KEY);
 
-        // If today's background is already set and not forcing a re-roll, keep today's background
         if (!force && storedDate === today && storedBg) {
             try {
                 this.apply(JSON.parse(storedBg), false);
                 return;
-            } catch (e) {}
+            } catch (e) { }
         }
 
         const catalog = this.getCatalog();
@@ -663,7 +784,6 @@ const MotionBG = {
             : catalog;
         if (pool.length === 0) pool = catalog;
 
-        // Check history of recent wallpapers so we don't repeat the same one
         let history = [];
         try {
             history = JSON.parse(localStorage.getItem(this.STORAGE_HISTORY_KEY) || '[]');
@@ -679,7 +799,6 @@ const MotionBG = {
 
         const chosen = candidates[Math.floor(Math.random() * candidates.length)];
 
-        // Persist for today
         localStorage.setItem(this.STORAGE_DATE_KEY, today);
         localStorage.setItem(this.STORAGE_BG_KEY, JSON.stringify(chosen));
 
@@ -697,13 +816,11 @@ const MotionBG = {
         this.current = wallpaper;
         const { video, poster } = this.elements;
 
-        // Display poster immediately as fallback and during buffering
         if (poster && wallpaper.poster) {
             poster.style.backgroundImage = `url('${wallpaper.poster}')`;
             poster.style.opacity = '1';
         }
 
-        // Load video
         if (video) {
             video.classList.remove('is-active');
             video.src = wallpaper.video;
@@ -712,7 +829,7 @@ const MotionBG = {
 
             const onCanPlay = () => {
                 video.classList.add('is-active');
-                if (this.isPaused) {
+                if (this.isPaused || !this.isEnabled) {
                     video.pause();
                 } else {
                     const playPromise = video.play();
@@ -737,8 +854,8 @@ const MotionBG = {
             previewCat, previewLink, dailyDateText
         } = this.elements;
 
-        if (headerTag) headerTag.textContent = wallpaper.title;
-        if (title) title.textContent = wallpaper.title;
+        if (headerTag) headerTag.textContent = this.isEnabled ? wallpaper.title : 'White Background';
+        if (title) title.textContent = this.isEnabled ? wallpaper.title : 'Default White Theme';
         if (category) category.textContent = wallpaper.category || 'MotionBG';
 
         if (previewImg) previewImg.src = wallpaper.poster;
@@ -753,7 +870,7 @@ const MotionBG = {
             dailyDateText.textContent = `Today: ${todayStr}`;
         }
 
-        this.updatePlayStateUI();
+        this.updateEnabledStateUI();
     },
 
     setDimmer(val) {
@@ -765,6 +882,13 @@ const MotionBG = {
     },
 
     togglePlay() {
+        if (!this.isEnabled) {
+            this.setEnabled(true, true);
+            this.isPaused = false;
+            localStorage.setItem(this.STORAGE_PAUSED_KEY, 'false');
+            this.updatePlayStateUI();
+            return;
+        }
         this.isPaused = !this.isPaused;
         localStorage.setItem(this.STORAGE_PAUSED_KEY, this.isPaused);
         const { video } = this.elements;
@@ -772,7 +896,7 @@ const MotionBG = {
             if (this.isPaused) {
                 video.pause();
             } else {
-                video.play().catch(() => {});
+                video.play().catch(() => { });
             }
         }
         this.updatePlayStateUI();
@@ -780,6 +904,12 @@ const MotionBG = {
 
     updatePlayStateUI() {
         const { playIndicator, toggleIcon, toggleText } = this.elements;
+        if (!this.isEnabled) {
+            if (playIndicator) playIndicator.className = 'fas fa-eye-slash text-[10px]';
+            if (toggleIcon) toggleIcon.className = 'fas fa-play text-xs';
+            if (toggleText) toggleText.textContent = 'Enable & Play';
+            return;
+        }
         if (this.isPaused) {
             if (playIndicator) playIndicator.className = 'fas fa-pause text-[10px]';
             if (toggleIcon) toggleIcon.className = 'fas fa-play text-xs';
@@ -792,10 +922,8 @@ const MotionBG = {
     },
 
     startDayWatcher() {
-        // Check every 5 minutes if calendar date rolled over
         setInterval(() => this.checkDayRollover(), 5 * 60 * 1000);
 
-        // Check on tab focus / wake
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
                 this.checkDayRollover();
@@ -814,14 +942,33 @@ const MotionBG = {
 
     initControls() {
         const {
-            pillToggle, panel, panelClose, quickShuffle, btnRandom,
-            btnTogglePlay, dimmerSlider, btnGallery, customForm, customInput
+            pillToggle, panel, panelClose, quickEnable, quickShuffle, btnRandom,
+            btnTogglePlay, dimmerSlider, btnGallery, customForm, customInput,
+            headerToggleBtn, panelEnableBtn
         } = this.elements;
+
+        // Header Toggle Button
+        if (headerToggleBtn) {
+            headerToggleBtn.addEventListener('click', () => this.toggleEnabled());
+        }
+
+        // Quick Enable/Disable on pill
+        if (quickEnable) {
+            quickEnable.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.toggleEnabled();
+            });
+        }
+
+        // Enable/Disable button inside popover panel
+        if (panelEnableBtn) {
+            panelEnableBtn.addEventListener('click', () => this.toggleEnabled());
+        }
 
         // Toggle panel
         if (pillToggle) {
             pillToggle.addEventListener('click', (e) => {
-                if (e.target.closest('#motionbg-quick-shuffle')) return;
+                if (e.target.closest('#motionbg-quick-shuffle') || e.target.closest('#motionbg-quick-enable')) return;
                 panel.classList.toggle('hidden');
             });
         }
@@ -834,6 +981,7 @@ const MotionBG = {
         if (quickShuffle) {
             quickShuffle.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (!this.isEnabled) this.setEnabled(true, true);
                 this.setDailyRandom(true);
             });
         }
@@ -841,6 +989,7 @@ const MotionBG = {
         // Shuffle in panel
         if (btnRandom) {
             btnRandom.addEventListener('click', () => {
+                if (!this.isEnabled) this.setEnabled(true, true);
                 this.setDailyRandom(true);
             });
         }
@@ -871,6 +1020,7 @@ const MotionBG = {
                 e.preventDefault();
                 const val = (customInput.value || '').trim();
                 if (!val) return;
+                if (!this.isEnabled) this.setEnabled(true, true);
                 this.loadCustomInput(val);
                 customInput.value = '';
             });
@@ -902,10 +1052,9 @@ const MotionBG = {
         container.innerHTML = categories.map(cat => {
             const isActive = cat === currentPref;
             return `
-                <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all capitalize ${
-                    isActive
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all capitalize ${isActive
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                 }" data-motionbg-cat="${cat}">
                     ${cat}
                 </button>
@@ -916,6 +1065,7 @@ const MotionBG = {
             btn.addEventListener('click', () => {
                 const cat = btn.dataset.motionbgCat;
                 localStorage.setItem(this.STORAGE_CATEGORY_KEY, cat);
+                if (!this.isEnabled) this.setEnabled(true, true);
                 this.renderCategoryPills();
                 this.setDailyRandom(true);
             });
@@ -939,7 +1089,6 @@ const MotionBG = {
             return;
         }
 
-        // If direct video url (.mp4):
         if (input.endsWith('.mp4')) {
             const customBg = {
                 id: 'custom-' + Date.now(),
@@ -987,8 +1136,7 @@ let galleryFilter = 'all';
 function renderMotionBgGallery() {
     const catalog = MotionBG.getCatalog();
     const categories = ['all', ...new Set(catalog.map(w => w.category).filter(Boolean))];
-    
-    // Render category filters
+
     const catsContainer = document.getElementById('motionbg-modal-cats');
     if (catsContainer) {
         catsContainer.innerHTML = categories.map(cat => `
@@ -1001,7 +1149,6 @@ function renderMotionBgGallery() {
 
     filterMotionBgGallery(galleryFilter);
 
-    // Setup search listener
     const searchInput = document.getElementById('motionbg-search-input');
     if (searchInput && !searchInput.dataset.listening) {
         searchInput.dataset.listening = 'true';
@@ -1017,7 +1164,6 @@ function filterMotionBgGallery(category, query = '') {
     const grid = document.getElementById('motionbg-gallery-grid');
     if (!grid) return;
 
-    // Update active pill
     document.querySelectorAll('#motionbg-modal-cats .filter-pill').forEach(btn => {
         if (btn.textContent.trim().toLowerCase() === category.toLowerCase()) {
             btn.classList.add('active');
@@ -1066,6 +1212,7 @@ function selectMotionBgWallpaper(id) {
     const wallpaper = catalog.find(w => w.id === id);
     if (!wallpaper) return;
 
+    if (!MotionBG.isEnabled) MotionBG.setEnabled(true, true);
     localStorage.setItem(MotionBG.STORAGE_DATE_KEY, MotionBG.getTodayDate());
     localStorage.setItem(MotionBG.STORAGE_BG_KEY, JSON.stringify(wallpaper));
     MotionBG.apply(wallpaper, true);
@@ -1078,4 +1225,4 @@ window.setDailyRandomBackground = setDailyRandomBackground;
 window.openMotionBgGallery = openMotionBgGallery;
 window.closeMotionBgGallery = closeMotionBgGallery;
 window.filterMotionBgGallery = filterMotionBgGallery;
-window.selectMotionBgWallpaper = selectMotionBgWallpaper;
+window.selectMotionBgWallpaper = selectMotionBgWallpaper;
