@@ -3,29 +3,30 @@ let categories = ['work', 'productivity', 'social'];
 
 let apps = [
     // Work (Priority 1) - Calendar next to Gmail
-    { id: 1, name: 'Gmail', url: 'https://gmail.com', category: 'work', theme: 'red', icon: '📧' },
-    { id: 3, name: 'Calendar', url: 'https://calendar.google.com', category: 'work', theme: 'blue', icon: '📅' },
-    { id: 2, name: 'LinkedIn', url: 'https://linkedin.com', category: 'work', theme: 'blue', icon: '💼' },
-    { id: 4, name: 'GitHub', url: 'https://github.com', category: 'work', theme: 'slate', icon: '💻' },
+    { id: 1, name: 'Gmail', url: 'https://gmail.com', category: 'work', theme: 'red', icon: 'icons/gmail.svg' },
+    { id: 3, name: 'Calendar', url: 'https://calendar.google.com', category: 'work', theme: 'blue', icon: 'icons/calendar.svg' },
+    { id: 2, name: 'LinkedIn', url: 'https://linkedin.com', category: 'work', theme: 'blue', icon: 'icons/linkedin.svg' },
+    { id: 4, name: 'GitHub', url: 'https://github.com', category: 'work', theme: 'slate', icon: 'icons/github.svg' },
 
     // Productivity (Priority 2) - Added GeminiChat and AI Studio after KimiChat
-    { id: 5, name: 'ChatGPT', url: 'https://chatgpt.com', category: 'productivity', theme: 'green', icon: '🤖' },
-    { id: 16, name: 'Claude AI', url: 'https://claude.ai/', category: 'productivity', theme: 'orange', icon: '🎭' },
-    { id: 6, name: 'DeepSeek', url: 'https://chat.deepseek.com', category: 'productivity', theme: 'blue', icon: '🧠' },
-    { id: 7, name: 'KimiChat', url: 'https://www.kimi.ai/', category: 'productivity', theme: 'purple', icon: '💬' },
-    { id: 14, name: 'GeminiChat', url: 'https://gemini.google.com', category: 'productivity', theme: 'amber', icon: '✨' },
-    { id: 15, name: 'AI Studio', url: 'https://aistudio.google.com', category: 'productivity', theme: 'cyan', icon: '🎨' },
-    { id: 17, name: 'Grok Chat', url: 'https://grok.com/', category: 'productivity', theme: 'slate', icon: '🚀' },
-    { id: 18, name: 'Stitch UI Designer', url: 'http://stitch.withgoogle.com/', category: 'productivity', theme: 'indigo', icon: '🧵' },
-    { id: 19, name: 'Flow AI Video', url: 'https://flow.google.com/', category: 'productivity', theme: 'teal', icon: '🎬' },
-    { id: 8, name: 'Vercel', url: 'https://vercel.com', category: 'productivity', theme: 'slate', icon: '▲' },
-    { id: 9, name: 'Hostinger', url: 'https://hostinger.com', category: 'productivity', theme: 'purple', icon: '🌐' },
+    { id: 5, name: 'ChatGPT', url: 'https://chatgpt.com', category: 'productivity', theme: 'green', icon: 'icons/chatgpt.svg' },
+    { id: 16, name: 'Claude AI', url: 'https://claude.ai/', category: 'productivity', theme: 'orange', icon: 'icons/claude.svg' },
+    { id: 6, name: 'DeepSeek', url: 'https://chat.deepseek.com', category: 'productivity', theme: 'blue', icon: 'icons/deepseek.svg' },
+    { id: 7, name: 'KimiChat', url: 'https://www.kimi.ai/', category: 'productivity', theme: 'purple', icon: 'icons/kimi.svg' },
+    { id: 14, name: 'GeminiChat', url: 'https://gemini.google.com', category: 'productivity', theme: 'amber', icon: 'icons/gemini.svg' },
+    { id: 15, name: 'AI Studio', url: 'https://aistudio.google.com', category: 'productivity', theme: 'cyan', icon: 'icons/aistudio.svg' },
+    { id: 17, name: 'Grok Chat', url: 'https://grok.com/', category: 'productivity', theme: 'slate', icon: 'icons/grok.svg' },
+    { id: 18, name: 'Stitch UI Designer', url: 'http://stitch.withgoogle.com/', category: 'productivity', theme: 'indigo', icon: 'icons/stitch.svg' },
+    { id: 19, name: 'Flow AI Video', url: 'https://flow.google.com/', category: 'productivity', theme: 'teal', icon: 'icons/flow.svg' },
+    { id: 8, name: 'Vercel', url: 'https://vercel.com', category: 'productivity', theme: 'slate', icon: 'icons/vercel.svg' },
+    { id: 9, name: 'Hostinger', url: 'https://hostinger.com', category: 'productivity', theme: 'purple', icon: 'icons/hostinger.svg' },
 
     // Social (Priority 3)
-    { id: 10, name: 'YouTube', url: 'https://youtube.com', category: 'social', theme: 'rose', icon: '▶️' },
-    { id: 11, name: 'Twitter', url: 'https://x.com', category: 'social', theme: 'slate', icon: '🐦' },
-    { id: 12, name: 'Facebook', url: 'https://facebook.com', category: 'social', theme: 'blue', icon: '👥' },
-    { id: 13, name: 'SocialBlade', url: 'https://socialblade.com', category: 'social', theme: 'red', icon: '📊' }
+    { id: 20, name: 'WhatsApp', url: 'https://web.whatsapp.com/', category: 'social', theme: 'green', icon: 'icons/whatsapp.svg' },
+    { id: 10, name: 'YouTube', url: 'https://youtube.com', category: 'social', theme: 'rose', icon: 'icons/youtube.svg' },
+    { id: 11, name: 'Twitter', url: 'https://x.com', category: 'social', theme: 'slate', icon: 'icons/twitter.svg' },
+    { id: 12, name: 'Facebook', url: 'https://facebook.com', category: 'social', theme: 'blue', icon: 'icons/facebook.svg' },
+    { id: 13, name: 'SocialBlade', url: 'https://socialblade.com', category: 'social', theme: 'red', icon: 'icons/socialblade.svg' }
 ];
 
 let currentFilter = 'all';
@@ -309,6 +310,23 @@ function getDomainLabel(urlStr) {
     }
 }
 
+function renderAppIcon(app) {
+    const icon = app.icon || 'auto';
+    const isImagePath = icon === 'auto' ||
+        icon.startsWith('icons/') ||
+        icon.startsWith('http://') ||
+        icon.startsWith('https://') ||
+        /\.(svg|png|jpg|jpeg|webp|ico)$/i.test(icon);
+
+    if (isImagePath) {
+        const src = icon === 'auto'
+            ? `https://www.google.com/s2/favicons?sz=128&domain_url=${encodeURIComponent(app.url)}`
+            : icon;
+        return `<img src="${src}" alt="${app.name} icon" class="tile-icon-img" loading="lazy" onerror="this.outerHTML='🌐'">`;
+    }
+    return icon;
+}
+
 function createTile(app, index) {
     const div = document.createElement('div');
     div.className = `tile theme-${app.theme}`;
@@ -316,6 +334,7 @@ function createTile(app, index) {
     div.dataset.id = app.id;
 
     const domain = getDomainLabel(app.url);
+    const iconMarkup = renderAppIcon(app);
 
     div.innerHTML = `
         <div class="tile-actions">
@@ -328,7 +347,7 @@ function createTile(app, index) {
         </div>
         
         <div class="tile-header">
-            <div class="tile-icon">${app.icon}</div>
+            <div class="tile-icon">${iconMarkup}</div>
             <div class="min-w-0">
                 <div class="tile-title truncate">${app.name}</div>
                 <div class="tile-category">${app.category}</div>
@@ -458,7 +477,9 @@ function editApp(id, event) {
     document.getElementById('app-name').value = app.name;
     document.getElementById('app-url').value = app.url;
     document.getElementById('app-category').value = app.category;
-    document.getElementById('app-icon').value = app.icon;
+    const iconSelect = document.getElementById('app-icon');
+    const hasOption = Array.from(iconSelect.options).some(opt => opt.value === app.icon);
+    iconSelect.value = hasOption ? app.icon : 'auto';
 
     selectTheme(app.theme);
 
@@ -497,6 +518,9 @@ function setupEventListeners() {
 
         if (id) {
             const index = apps.findIndex(a => a.id == id);
+            if (data.icon === 'auto' && apps[index].icon && apps[index].icon.startsWith('icons/') && apps[index].url === data.url) {
+                data.icon = apps[index].icon;
+            }
             apps[index] = { ...apps[index], ...data };
         } else {
             data.id = Date.now();
