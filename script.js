@@ -18,6 +18,7 @@ let apps = [
     { id: 17, name: 'Grok Chat', url: 'https://grok.com/', category: 'productivity', theme: 'slate', icon: 'icons/grok.svg' },
     { id: 18, name: 'Stitch UI Designer', url: 'http://stitch.withgoogle.com/', category: 'productivity', theme: 'indigo', icon: 'icons/stitch.svg' },
     { id: 19, name: 'Flow AI Video', url: 'https://flow.google.com/', category: 'productivity', theme: 'teal', icon: 'icons/flow.svg' },
+    { id: 21, name: 'Flight Focus', url: 'https://flight-focus-07bfb91dc0.vercel.app/', category: 'productivity', theme: 'cyan', icon: 'icons/flight-focus.svg', description: 'Focus for the length of one calm flight.' },
     { id: 8, name: 'Vercel', url: 'https://vercel.com', category: 'productivity', theme: 'slate', icon: 'icons/vercel.svg' },
     { id: 9, name: 'Hostinger', url: 'https://hostinger.com', category: 'productivity', theme: 'purple', icon: 'icons/hostinger.svg' },
 
@@ -334,7 +335,11 @@ function createTile(app, index) {
     div.dataset.id = app.id;
 
     const domain = getDomainLabel(app.url);
+    const subtitle = app.description || domain;
     const iconMarkup = renderAppIcon(app);
+    if (app.description) {
+        div.title = app.description;
+    }
 
     div.innerHTML = `
         <div class="tile-actions">
@@ -355,7 +360,7 @@ function createTile(app, index) {
         </div>
         
         <div class="tile-footer">
-            <span class="tile-domain">${domain}</span>
+            <span class="tile-domain" title="${subtitle}">${subtitle}</span>
             <span class="tile-open-badge">
                 <i class="fas fa-arrow-up-right-from-square"></i>
             </span>

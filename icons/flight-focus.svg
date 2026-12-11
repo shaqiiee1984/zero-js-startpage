@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="flightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#flightGrad)"/>
+  <path fill="#FFFFFF" d="M47.6 16.4c1.3 1.3 1.1 3.5-.5 5.1l-6.6 6.6 3.7 16.1c.2.9-.1 1.8-.8 2.4l-2 1.8c-.7.6-1.8.4-2.2-.4l-5.7-11.2-6.1 6.1.9 5.5c.1.7-.1 1.4-.6 1.9l-1.4 1.4c-.6.6-1.7.4-2-.4l-2.6-6.2-6.2-2.6c-.8-.3-1-1.4-.4-2l1.4-1.4c.5-.5 1.2-.7 1.9-.6l5.5.9 6.1-6.1-11.2-5.7c-.8-.4-1-1.5-.4-2.2l1.8-2c.6-.7 1.5-1 2.4-.8l16.1 3.7 6.6-6.6c1.6-1.6 3.8-1.8 5.1-.5z"/>
+</svg>
