@@ -33,6 +33,7 @@ let apps = [
 let currentFilter = 'all';
 let selectedTheme = 'blue';
 let draggedElement = null;
+let isDraggingTile = false;
 let calDate = new Date();
 
 // Initialize
@@ -329,24 +330,27 @@ function renderAppIcon(app) {
 }
 
 function createTile(app, index) {
-    const div = document.createElement('div');
-    div.className = `tile theme-${app.theme}`;
-    div.draggable = true;
-    div.dataset.id = app.id;
+    const tile = document.createElement('a');
+    tile.className = `tile theme-${app.theme}`;
+    tile.href = app.url;
+    tile.target = '_blank';
+    tile.rel = 'noopener noreferrer';
+    tile.draggable = true;
+    tile.dataset.id = app.id;
 
     const domain = getDomainLabel(app.url);
     const subtitle = app.description || domain;
     const iconMarkup = renderAppIcon(app);
     if (app.description) {
-        div.title = app.description;
+        tile.title = app.description;
     }
 
-    div.innerHTML = `
+    tile.innerHTML = `
         <div class="tile-actions">
-            <button class="tile-btn edit" onclick="editApp(${app.id}, event)" title="Edit">
+            <button type="button" class="tile-btn edit" onclick="editApp(${app.id}, event)" title="Edit">
                 <i class="fas fa-pencil-alt"></i>
             </button>
-            <button class="tile-btn" onclick="deleteApp(${app.id}, event)" title="Delete">
+            <button type="button" class="tile-btn" onclick="deleteApp(${app.id}, event)" title="Delete">
                 <i class="fas fa-trash-alt"></i>
             </button>
         </div>
@@ -367,27 +371,29 @@ function createTile(app, index) {
         </div>
     `;
 
-    div.onclick = (e) => {
-        if (!e.target.closest('.tile-actions')) {
-            window.open(app.url, '_blank');
+    tile.addEventListener('click', (e) => {
+        if (isDraggingTile || e.target.closest('.tile-actions')) {
+            e.preventDefault();
         }
-    };
+    });
 
-    div.addEventListener('dragstart', handleDragStart);
-    div.addEventListener('dragend', handleDragEnd);
-    div.addEventListener('dragover', handleDragOver);
-    div.addEventListener('drop', handleDrop);
-    div.addEventListener('dragenter', handleDragEnter);
-    div.addEventListener('dragleave', handleDragLeave);
+    tile.addEventListener('dragstart', handleDragStart);
+    tile.addEventListener('dragend', handleDragEnd);
+    tile.addEventListener('dragover', handleDragOver);
+    tile.addEventListener('drop', handleDrop);
+    tile.addEventListener('dragenter', handleDragEnter);
+    tile.addEventListener('dragleave', handleDragLeave);
 
-    return div;
+    return tile;
 }
 
 // Drag and Drop
 function handleDragStart(e) {
+    isDraggingTile = true;
     draggedElement = this;
     this.classList.add('dragging');
     e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(this.dataset.id || ''));
 }
 
 function handleDragEnd(e) {
@@ -395,6 +401,9 @@ function handleDragEnd(e) {
     document.querySelectorAll('.tile').forEach(t => {
         t.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2');
     });
+    setTimeout(() => {
+        isDraggingTile = false;
+    }, 50);
 }
 
 function handleDragOver(e) {
@@ -474,6 +483,7 @@ function closeCategoryModal() {
 }
 
 function editApp(id, event) {
+    event.preventDefault();
     event.stopPropagation();
     const app = apps.find(a => a.id === id);
     if (!app) return;
@@ -493,6 +503,7 @@ function editApp(id, event) {
 }
 
 function deleteApp(id, event) {
+    event.preventDefault();
     event.stopPropagation();
     if (confirm('Delete this app?')) {
         apps = apps.filter(a => a.id !== id);
