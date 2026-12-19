@@ -5,523 +5,352 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productivity Workspace</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="p-4 md:p-6">
-    <!-- Motion Background Streamed from https://motionbgs.com/ -->
-    <div id="motionbg-container" class="motionbg-container" aria-hidden="true">
-        <div id="motionbg-poster" class="motionbg-poster"></div>
-        <video id="motionbg-video" class="motionbg-video" autoplay loop muted playsinline preload="auto"></video>
-        <div id="motionbg-overlay" class="motionbg-overlay"></div>
-    </div>
+<body>
+    <main class="page-shell">
+        <!-- Header -->
+        <header class="workspace-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">My Workspace</h1>
+                    <p class="brand-subtitle">Quick access to your everyday tools</p>
+                </div>
+            </div>
 
-    <div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-6 relative z-10">
+            <div class="stats-pill">
+                <strong>21</strong>
+                <span>apps</span>
+            </div>
+        </header>
 
-        <!-- Main Content Area -->
-        <div class="space-y-6">
+        <!-- Pure CSS Category Filters (Zero JavaScript) -->
+        <input type="radio" name="category-filter" id="filter-all" class="filter-radio" checked>
+        <input type="radio" name="category-filter" id="filter-work" class="filter-radio">
+        <input type="radio" name="category-filter" id="filter-productivity" class="filter-radio">
+        <input type="radio" name="category-filter" id="filter-social" class="filter-radio">
 
-            <!-- Header -->
-            <div class="workspace-header-bar flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 flex-shrink-0">
-                        <i class="fas fa-layer-group text-lg"></i>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">My Workspace</h1>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50/90 text-indigo-700 border border-indigo-200/80 shadow-sm" id="header-bg-tag">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" id="header-bg-dot"></span>
-                                <span id="header-bg-name" class="truncate max-w-[150px]">MotionBG</span>
-                            </span>
+        <nav class="filters-bar" aria-label="Filter applications by category">
+            <label for="filter-all" class="filter-pill">All Apps <span class="filter-count">21</span></label>
+            <label for="filter-work" class="filter-pill">Work <span class="filter-count">4</span></label>
+            <label for="filter-productivity" class="filter-pill">Productivity <span class="filter-count">12</span></label>
+            <label for="filter-social" class="filter-pill">Social <span class="filter-count">5</span></label>
+        </nav>
+
+        <!-- Static Tiles Grid -->
+        <section class="workspace-container" aria-label="Workspace applications">
+            <div class="tiles-grid">
+
+                <!-- Work -->
+                <a class="tile theme-red" href="https://gmail.com" target="_blank" rel="noopener noreferrer" data-category="work">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/gmail.svg" alt="Gmail icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Gmail</div>
+                            <div class="tile-category">work</div>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium" id="greeting-text">Manage your productivity tools</p>
                     </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                    <!-- Easily Reachable Background Enable/Disable Toggle Button -->
-                    <button type="button" id="header-bg-toggle" class="bg-toggle-btn" title="Toggle animated background on/off (shows clean white background when off)" aria-pressed="true">
-                        <i class="fas fa-panorama text-indigo-600 text-sm" id="header-bg-toggle-icon"></i>
-                        <span id="header-bg-toggle-label">Background</span>
-                        <span class="bg-toggle-track">
-                            <span class="bg-toggle-thumb"></span>
-                        </span>
-                    </button>
-
-                    <div class="stats-bar hidden sm:flex">
-                        <div class="stat-item">
-                            <i class="fas fa-th-large text-indigo-500"></i>
-                            <span class="stat-value" id="total-apps">21</span>
-                            <span>apps</span>
-                        </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">gmail.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
                     </div>
-
-                    <div class="search-box flex-1 sm:flex-initial sm:w-64">
-                        <i class="fas fa-search text-slate-400 text-xs"></i>
-                        <input type="text" class="search-input" id="search-input" placeholder="Search apps...">
-                        <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-400 bg-slate-100 rounded border border-slate-200">/</kbd>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Filters & Quick Actions Bar -->
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide" id="filters-container">
-                    <button class="filter-pill active" data-filter="all">All Apps</button>
-                    <button class="filter-pill" data-filter="work">Work</button>
-                    <button class="filter-pill" data-filter="productivity">Productivity</button>
-                    <button class="filter-pill" data-filter="social">Social</button>
-                </div>
-
-                <div class="hidden md:flex items-center gap-2 flex-shrink-0">
-                    <button onclick="openCategoryModal()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-white/80 hover:bg-white border border-slate-200/80 shadow-sm transition-all flex items-center gap-1.5">
-                        <i class="fas fa-folder-plus text-amber-500"></i>
-                        <span>Categories</span>
-                    </button>
-                    <button onclick="openModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 shadow-md shadow-indigo-500/20 transition-all flex items-center gap-1.5">
-                        <i class="fas fa-plus"></i>
-                        <span>Add App</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tiles Grid Section -->
-            <div class="workspace-container p-5 md:p-7">
-                <div id="tiles-grid"
-                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
-                    <!-- Tiles injected here -->
-                </div>
-
-                <div id="empty-state" class="empty-state hidden">
-                    <i class="fas fa-ghost"></i>
-                    <p class="text-lg font-semibold text-slate-700">No apps found</p>
-                    <p class="text-sm text-slate-500 mt-1">Try adjusting your search or category filter</p>
-                </div>
-            </div>
-
-            <!-- Weather Widget -->
-            <div class="weather-card rounded-3xl overflow-hidden shadow-lg border border-slate-200/60 bg-white/50 backdrop-blur-md p-3 transition-all">
-                <div id="ww_5a417638267b2" v='1.3' loc='id' a='{"t":"responsive","lang":"en","sl_lpl":1,"ids":["wl1545"],"font":"Arial","sl_ics":"one_a","sl_sot":"celsius","cl_bkg":"image","cl_font":"#FFFFFF","cl_cloud":"#FFFFFF","cl_persp":"#81D4FA","cl_sun":"#FFC107","cl_moon":"#FFC107","cl_thund":"#FF5722"}'>More forecasts: <a href="https://wetterlabs.de/" id="ww_5a417638267b2_u" target="_blank">https://wetterlabs.de/</a></div>
-                <script async src="https://app3.weatherwidget.org/js/?id=ww_5a417638267b2"></script>
-            </div>
-
-        </div>
-
-        <!-- Sidebar: Clock & Calendar -->
-        <div class="space-y-5 lg:sticky lg:top-6 lg:h-fit">
-
-            <!-- Analog Clock -->
-            <div class="sidebar-card">
-                <div class="flex justify-center mb-4">
-                    <div class="analog-clock" id="analog-clock">
-                        <div class="clock-face"></div>
-                        <div class="hand hour-hand" id="hour-hand"></div>
-                        <div class="hand minute-hand" id="minute-hand"></div>
-                        <div class="hand second-hand" id="second-hand"></div>
-                        <div class="clock-center"></div>
-                    </div>
-                </div>
-
-                <div class="text-center">
-                    <div class="text-2xl font-extrabold text-slate-800 tracking-tight" id="digital-time">12:00</div>
-                    <div class="text-xs font-medium text-slate-500 mt-1" id="digital-date">Monday, Jan 1</div>
-                </div>
-            </div>
-
-            <!-- Mini Calendar -->
-            <div class="mini-calendar">
-                <div class="calendar-header">
-                    <span class="text-xs font-bold text-slate-800 tracking-tight" id="cal-month-year">January 2024</span>
-                    <div class="flex gap-1">
-                        <button onclick="changeMonth(-1)"
-                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors">
-                            <i class="fas fa-chevron-left text-[10px]"></i>
-                        </button>
-                        <button onclick="resetCalendar()"
-                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-indigo-600 transition-colors" title="Jump to Today">
-                            <i class="fas fa-dot-circle text-[10px]"></i>
-                        </button>
-                        <button onclick="changeMonth(1)"
-                            class="w-6 h-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors">
-                            <i class="fas fa-chevron-right text-[10px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="calendar-grid-mini" id="mini-cal-grid"></div>
-
-                <div class="mt-3 pt-3 border-t border-slate-200/80 flex justify-between items-center text-xs">
-                    <span class="text-slate-500 font-medium">Today</span>
-                    <span class="font-bold text-indigo-600" id="cal-today-date">Jan 1</span>
-                </div>
-            </div>
-
-            <!-- Quick Tips -->
-            <div class="bg-gradient-to-br from-indigo-50/95 to-blue-50/95 rounded-2xl p-4 border border-indigo-100/90 shadow-sm">
-                <div class="flex items-start gap-3">
-                    <div
-                        class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 text-xs shadow-sm">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-indigo-950 mb-1">Pro Tip</p>
-                        <p class="text-xs text-indigo-800/80 leading-relaxed">Press <span class="font-mono bg-indigo-100 px-1.5 py-0.5 rounded text-indigo-900 font-semibold">/</span> to search apps, drag tiles to reorder, or toggle the background in the header.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- FAB Container -->
-    <div class="fab-container">
-        <button class="fab-secondary" onclick="openCategoryModal()" title="Add Category">
-            <i class="fas fa-folder-plus"></i>
-            <span class="fab-label">Manage Categories</span>
-        </button>
-        <button class="fab-main" onclick="openModal()" title="Add New App">
-            <i class="fas fa-plus"></i>
-        </button>
-    </div>
-
-    <!-- Add/Edit App Modal -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal-content">
-            <div class="flex justify-between items-center mb-6">
-                <div>
-                    <h2 class="text-xl font-bold text-slate-800" id="modal-title">Add New App</h2>
-                    <p class="text-sm text-slate-500">Configure your workspace tile</p>
-                </div>
-                <button onclick="closeModal()"
-                    class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <form id="app-form" class="space-y-4">
-                <input type="hidden" id="edit-id">
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">App
-                        Name</label>
-                    <input type="text" id="app-name" required
-                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
-                        placeholder="e.g., Figma">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">URL</label>
-                    <input type="url" id="app-url" required
-                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
-                        placeholder="https://...">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label
-                            class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Category</label>
-                        <select id="app-category"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white">
-                            <option value="work">Work</option>
-                            <option value="productivity">Productivity</option>
-                            <option value="social">Social</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label
-                            class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Icon</label>
-                        <select id="app-icon"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white">
-                            <option value="auto">🌐 Auto (App Brand Icon)</option>
-                            <option value="🚀">🚀 Launch</option>
-                            <option value="💼">💼 Work</option>
-                            <option value="🎨">🎨 Design</option>
-                            <option value="💻">💻 Code</option>
-                            <option value="📱">📱 Mobile</option>
-                            <option value="🎵">🎵 Music</option>
-                            <option value="🎬">🎬 Video</option>
-                            <option value="💬">💬 Chat</option>
-                            <option value="📊">📊 Data</option>
-                            <option value="⚙️">⚙️ Settings</option>
-                            <option value="🤖">🤖 AI</option>
-                            <option value="✨">✨ Sparkle</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">Theme
-                        Color</label>
-                    <div class="grid grid-cols-5 gap-3">
-                        <button type="button" onclick="selectTheme('blue')"
-                            class="theme-btn h-12 rounded-xl theme-blue ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="blue">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('purple')"
-                            class="theme-btn h-12 rounded-xl theme-purple ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="purple">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('green')"
-                            class="theme-btn h-12 rounded-xl theme-green ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="green">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('orange')"
-                            class="theme-btn h-12 rounded-xl theme-orange ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="orange">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('amber')"
-                            class="theme-btn h-12 rounded-xl theme-amber ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="amber">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('pink')"
-                            class="theme-btn h-12 rounded-xl theme-pink ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="pink">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('teal')"
-                            class="theme-btn h-12 rounded-xl theme-teal ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="teal">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('indigo')"
-                            class="theme-btn h-12 rounded-xl theme-indigo ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="indigo">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('rose')"
-                            class="theme-btn h-12 rounded-xl theme-rose ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="rose">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                        <button type="button" onclick="selectTheme('cyan')"
-                            class="theme-btn h-12 rounded-xl theme-cyan ring-2 ring-offset-2 ring-transparent hover:scale-105 transition-all relative"
-                            data-theme="cyan">
-                            <i class="fas fa-check text-current opacity-0 check-icon"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex gap-3 pt-4">
-                    <button type="button" onclick="closeModal()"
-                        class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-all">Cancel</button>
-                    <button type="submit"
-                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold hover:from-indigo-700 hover:to-blue-700 shadow-lg shadow-indigo-500/30 transition-all transform hover:scale-[1.02]">Save
-                        App</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Add Category Modal -->
-    <div class="modal-overlay" id="category-modal">
-        <div class="modal-content">
-            <div class="flex justify-between items-center mb-6">
-                <div>
-                    <h2 class="text-xl font-bold text-slate-800">Manage Categories</h2>
-                    <p class="text-sm text-slate-500">Add or remove categories</p>
-                </div>
-                <button onclick="closeCategoryModal()"
-                    class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <form id="category-form" class="space-y-4" onsubmit="addCategory(event)">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">New Category
-                        Name</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="new-category" required
-                            class="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-all"
-                            placeholder="e.g., Shopping">
-                        <button type="submit"
-                            class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-white font-semibold hover:from-amber-500 hover:to-amber-600 shadow-lg shadow-amber-500/30 transition-all">
-                            <i class="fas fa-plus"></i>
-                        </button>
-                    </div>
-                </div>
-            </form>
-
-            <div class="mt-6">
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">Existing
-                    Categories</label>
-                <div id="categories-list" class="space-y-2 max-h-60 overflow-y-auto">
-                    <!-- Categories listed here -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MotionBGs Status & Controls Widget -->
-    <div id="motionbg-widget" class="fixed bottom-6 left-6 z-40 select-none">
-        <!-- Collapsed Pill Badge -->
-        <div class="motionbg-pill flex items-center gap-3 px-3.5 py-2 rounded-2xl cursor-pointer group"
-             id="motionbg-pill-toggle" title="Click to view wallpaper details & controls">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs shadow-md shadow-indigo-500/25 group-hover:rotate-12 transition-transform" id="motionbg-pill-icon-box">
-                <i class="fas fa-play text-[11px]" id="motionbg-play-indicator"></i>
-            </div>
-            <div class="flex flex-col text-left">
-                <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded-md" id="motionbg-badge">Daily Once</span>
-                    <span class="text-[10px] text-slate-500 font-medium capitalize" id="motionbg-category">MotionBG</span>
-                </div>
-                <span class="text-xs font-semibold text-slate-800 truncate max-w-[130px] sm:max-w-[170px]" id="motionbg-title">Loading background...</span>
-            </div>
-            <div class="flex items-center gap-1 pl-1 text-slate-400">
-                <button id="motionbg-quick-enable" class="w-7 h-7 rounded-lg hover:bg-slate-100/80 flex items-center justify-center text-emerald-600 hover:text-indigo-600 transition-colors" title="Enable / Disable Background">
-                    <i class="fas fa-power-off text-xs"></i>
-                </button>
-                <button id="motionbg-quick-shuffle" class="w-7 h-7 rounded-lg hover:bg-slate-100/80 flex items-center justify-center text-slate-500 hover:text-indigo-600 transition-colors" title="Shuffle random background now">
-                    <i class="fas fa-random text-xs"></i>
-                </button>
-                <i class="fas fa-chevron-up text-[10px] ml-0.5 transition-transform duration-300 group-hover:-translate-y-0.5" id="motionbg-chevron"></i>
-            </div>
-        </div>
-
-        <!-- Expanded Control Panel Popover -->
-        <div id="motionbg-panel" class="hidden absolute bottom-14 left-0 w-80 sm:w-96 bg-white/95 backdrop-blur-2xl rounded-3xl p-5 border border-slate-200/80 shadow-2xl space-y-4">
-            <!-- Header -->
-            <div class="flex items-start justify-between">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" id="motionbg-panel-dot"></span>
-                        <h3 class="font-bold text-slate-800 text-sm">Motion Background</h3>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-0.5">Sourced from <a href="https://motionbgs.com" target="_blank" rel="noopener" class="text-indigo-600 hover:underline font-semibold">motionbgs.com</a></p>
-                </div>
-                <div class="flex items-center gap-1.5">
-                    <button id="motionbg-panel-enable" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-                        Enabled
-                    </button>
-                    <button id="motionbg-panel-close" class="w-7 h-7 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center transition-colors">
-                        <i class="fas fa-times text-xs"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Preview Card -->
-            <div class="relative rounded-2xl overflow-hidden aspect-video border border-slate-200/60 shadow-inner group">
-                <img id="motionbg-preview-img" src="" alt="Wallpaper Preview" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-3 text-white">
-                    <span class="text-[10px] uppercase font-bold tracking-wider text-indigo-300" id="motionbg-preview-cat">Nature</span>
-                    <h4 class="text-sm font-bold truncate text-white" id="motionbg-preview-title">Title</h4>
-                    <p class="text-[11px] text-slate-300 flex items-center gap-1.5 mt-0.5">
-                        <i class="fas fa-calendar-day text-[10px] text-amber-400"></i>
-                        <span id="motionbg-daily-date">Today's Background</span>
-                    </p>
-                </div>
-                <a id="motionbg-preview-link" href="https://motionbgs.com" target="_blank" rel="noopener"
-                   class="absolute top-2.5 right-2.5 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 transition-all">
-                    <span>Visit page</span>
-                    <i class="fas fa-external-link-alt text-[9px]"></i>
                 </a>
-            </div>
 
-            <!-- Daily Mode Explainer -->
-            <div class="flex items-center justify-between p-3 rounded-2xl bg-indigo-50/80 border border-indigo-100/90 text-xs">
-                <div class="flex items-center gap-2.5 text-indigo-950">
-                    <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-clock-rotate-left text-xs"></i>
+                <a class="tile theme-blue" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" data-category="work">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/calendar.svg" alt="Calendar icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Calendar</div>
+                            <div class="tile-category">work</div>
+                        </div>
                     </div>
-                    <div>
-                        <span class="font-bold">Daily Rotation</span>
-                        <p class="text-[10px] text-indigo-700">Changes randomly once daily</p>
+                    <div class="tile-footer">
+                        <span class="tile-domain">calendar.google.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
                     </div>
-                </div>
-                <button id="motionbg-btn-random" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold text-xs shadow-md shadow-indigo-500/25 transition-all flex items-center gap-1.5 active:scale-95">
-                    <i class="fas fa-shuffle text-[10px]"></i>
-                    <span>Shuffle</span>
-                </button>
-            </div>
+                </a>
 
-            <!-- Controls (Play/Pause, Dimmer) -->
-            <div class="space-y-3">
-                <div class="flex items-center justify-between text-xs">
-                    <span class="font-semibold text-slate-700 flex items-center gap-1.5">
-                        <i class="fas fa-sliders text-slate-400"></i> Background Dimmer
-                    </span>
-                    <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md" id="motionbg-dimmer-value">0%</span>
-                </div>
-                <input type="range" id="motionbg-dimmer-slider" min="0" max="80" value="0"
-                       class="w-full accent-indigo-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer">
+                <a class="tile theme-blue" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-category="work">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/linkedin.svg" alt="LinkedIn icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">LinkedIn</div>
+                            <div class="tile-category">work</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">linkedin.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
 
-                <div class="flex items-center gap-2 pt-1">
-                    <button id="motionbg-btn-toggle-play" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-all flex items-center justify-center gap-2">
-                        <i class="fas fa-pause text-xs" id="motionbg-toggle-icon"></i>
-                        <span id="motionbg-toggle-text">Pause Motion</span>
-                    </button>
-                    <button id="motionbg-btn-gallery" class="py-2.5 px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-all flex items-center justify-center gap-1.5" title="Browse all 136+ wallpapers">
-                        <i class="fas fa-images text-xs text-indigo-500"></i>
-                        <span>Gallery</span>
-                    </button>
-                </div>
-            </div>
+                <a class="tile theme-slate" href="https://github.com" target="_blank" rel="noopener noreferrer" data-category="work">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/github.svg" alt="GitHub icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">GitHub</div>
+                            <div class="tile-category">work</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">github.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
 
-            <!-- Category Filter for Daily Picks -->
-            <div class="pt-2 border-t border-slate-100">
-                <div class="flex items-center justify-between mb-2">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Daily Theme Vibe</label>
-                    <span class="text-[10px] text-slate-400 font-medium" id="motionbg-cat-count">136 Wallpapers</span>
-                </div>
-                <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1" id="motionbg-category-pills">
-                    <!-- Category pills populated by JS -->
-                </div>
-            </div>
+                <!-- Productivity -->
+                <a class="tile theme-green" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/chatgpt.svg" alt="ChatGPT icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">ChatGPT</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">chatgpt.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
 
-            <!-- Custom URL Input -->
-            <div class="pt-2 border-t border-slate-100">
-                <div class="flex items-center justify-between mb-1.5">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Custom MotionBG Link or ID</label>
-                </div>
-                <form id="motionbg-custom-form" class="flex gap-2">
-                    <input type="text" id="motionbg-custom-input" placeholder="e.g. motionbgs.com/minecraft-sunset"
-                           class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all">
-                    <button type="submit" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">Set</button>
-                </form>
-            </div>
-        </div>
-    </div>
+                <a class="tile theme-orange" href="https://claude.ai/" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/claude.svg" alt="Claude AI icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Claude AI</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">claude.ai</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
 
-    <!-- MotionBGs Gallery Modal -->
-    <div class="modal-overlay" id="motionbg-gallery-modal">
-        <div class="modal-content max-w-4xl max-h-[85vh] flex flex-col p-6">
-            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
-                <div>
-                    <h2 class="text-xl font-bold text-slate-800">MotionBGs Gallery</h2>
-                    <p class="text-sm text-slate-500">Choose from 136+ verified live wallpapers from motionbgs.com</p>
-                </div>
-                <button onclick="closeMotionBgGallery()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <!-- Gallery Filters & Search -->
-            <div class="py-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                <div class="flex gap-1.5 overflow-x-auto pb-1" id="motionbg-modal-cats"></div>
-                <div class="search-box py-1.5 px-3 w-full sm:w-56 text-xs">
-                    <i class="fas fa-search text-slate-400 text-xs"></i>
-                    <input type="text" id="motionbg-search-input" placeholder="Search wallpapers..." class="search-input text-xs">
-                </div>
-            </div>
+                <a class="tile theme-blue" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/deepseek.svg" alt="DeepSeek icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">DeepSeek</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">chat.deepseek.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
 
-            <!-- Wallpapers Grid -->
-            <div class="overflow-y-auto flex-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 p-1" id="motionbg-gallery-grid">
-                <!-- Wallpaper cards injected here -->
-            </div>
-        </div>
-    </div>
+                <a class="tile theme-purple" href="https://www.kimi.ai/" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/kimi.svg" alt="KimiChat icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">KimiChat</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">kimi.ai</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
 
-    <script src="motionbgs_data.js"></script>
-    <script src="script.js"></script>
+                <a class="tile theme-amber" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/gemini.svg" alt="GeminiChat icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">GeminiChat</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">gemini.google.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-cyan" href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/aistudio.svg" alt="AI Studio icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">AI Studio</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">aistudio.google.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-slate" href="https://grok.com/" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/grok.svg" alt="Grok Chat icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Grok Chat</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">grok.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-indigo" href="http://stitch.withgoogle.com/" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/stitch.svg" alt="Stitch UI Designer icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Stitch UI Designer</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">stitch.withgoogle.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-teal" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/flow.svg" alt="Flow AI Video icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Flow AI Video</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">flow.google.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-cyan" href="https://flight-focus-07bfb91dc0.vercel.app/" target="_blank" rel="noopener noreferrer" data-category="productivity" title="Focus for the length of one calm flight.">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/flight-focus.svg" alt="Flight Focus icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Flight Focus</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain" title="Focus for the length of one calm flight.">Focus for the length of one calm flight.</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-slate" href="https://vercel.com" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/vercel.svg" alt="Vercel icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Vercel</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">vercel.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-purple" href="https://hostinger.com" target="_blank" rel="noopener noreferrer" data-category="productivity">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/hostinger.svg" alt="Hostinger icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Hostinger</div>
+                            <div class="tile-category">productivity</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">hostinger.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <!-- Social -->
+                <a class="tile theme-green" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" data-category="social">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/whatsapp.svg" alt="WhatsApp icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">WhatsApp</div>
+                            <div class="tile-category">social</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">web.whatsapp.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-rose" href="https://youtube.com" target="_blank" rel="noopener noreferrer" data-category="social">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/youtube.svg" alt="YouTube icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">YouTube</div>
+                            <div class="tile-category">social</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">youtube.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-slate" href="https://x.com" target="_blank" rel="noopener noreferrer" data-category="social">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/twitter.svg" alt="Twitter icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Twitter</div>
+                            <div class="tile-category">social</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">x.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-blue" href="https://facebook.com" target="_blank" rel="noopener noreferrer" data-category="social">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/facebook.svg" alt="Facebook icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">Facebook</div>
+                            <div class="tile-category">social</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">facebook.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="tile theme-red" href="https://socialblade.com" target="_blank" rel="noopener noreferrer" data-category="social">
+                    <div class="tile-header">
+                        <div class="tile-icon"><img src="icons/socialblade.svg" alt="SocialBlade icon" class="tile-icon-img"></div>
+                        <div class="tile-meta">
+                            <div class="tile-title">SocialBlade</div>
+                            <div class="tile-category">social</div>
+                        </div>
+                    </div>
+                    <div class="tile-footer">
+                        <span class="tile-domain">socialblade.com</span>
+                        <span class="tile-open-badge" aria-hidden="true">&#8599;</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+    </main>
 </body>
 
 </html>
